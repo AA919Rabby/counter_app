@@ -1,7 +1,9 @@
+
 import 'package:flutter/material.dart';
-import 'package:project_hub/counter_page.dart';
+import 'splash_screen.dart';
 
 void main() {
+  WidgetsFlutterBinding.ensureInitialized();
   runApp(const MyApp());
 }
 
@@ -10,10 +12,16 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const MaterialApp(
+    return MaterialApp(
       debugShowCheckedModeBanner: false,
       title: 'TN Counter',
-      home: CounterPage(),
+      theme: ThemeData(
+        useMaterial3: true,
+        brightness: Brightness.dark,
+        scaffoldBackgroundColor: const Color(0xFF080D19),
+        fontFamily: 'Roboto',
+      ),
+      home: const SplashScreen(),
     );
   }
 }

@@ -28,7 +28,7 @@ class _CounterPageState extends State<CounterPage> {
 
   // Subtract 1
   void decrementCounter() {
-    if (counter > 0) { // Optional: prevents negative numbers, change if needed
+    if (counter > 0) { // Optional: prevents negative numbers
       HapticFeedback.lightImpact();
       setState(() {
         counter--;
@@ -89,10 +89,15 @@ class _CounterPageState extends State<CounterPage> {
                   gradient: const RadialGradient(
                     colors: [Color(0xFF1E293B), Color(0xFF0F172A)],
                   ),
-                  border: Border.all(color: Colors.cyanAccent.withOpacity(0.5), width: 3),
+                  // FIXED HERE: Using withValues instead of withOpacity
+                  border: Border.all(
+                    color: Colors.cyanAccent.withValues(alpha: 0.5),
+                    width: 3,
+                  ),
                   boxShadow: [
                     BoxShadow(
-                      color: Colors.cyanAccent.withOpacity(0.2),
+                      // FIXED HERE: Using withValues instead of withOpacity
+                      color: Colors.cyanAccent.withValues(alpha: 0.2),
                       blurRadius: 30,
                       spreadRadius: 5,
                     ),
@@ -101,7 +106,8 @@ class _CounterPageState extends State<CounterPage> {
                 child: Center(
                   child: AnimatedSwitcher(
                     duration: const Duration(milliseconds: 200),
-                    transitionBuilder: (child, animation) => ScaleTransition(scale: animation, child: child),
+                    transitionBuilder: (child, animation) =>
+                        ScaleTransition(scale: animation, child: child),
                     child: Text(
                       '$counter',
                       key: ValueKey<int>(counter),
@@ -137,7 +143,8 @@ class _CounterPageState extends State<CounterPage> {
                 _buildButton(
                   label: 'RESET',
                   icon: Icons.refresh,
-                  color: Colors.redAccent.withOpacity(0.25),
+                  // FIXED HERE: Using withValues instead of withOpacity
+                  color: Colors.redAccent.withValues(alpha: 0.25),
                   textColor: Colors.redAccent,
                   onTap: resetCounter,
                 ),

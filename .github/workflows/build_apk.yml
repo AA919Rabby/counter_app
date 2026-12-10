@@ -29,12 +29,6 @@ jobs:
       - name: Install Dependencies
         run: flutter pub get
 
-      # Create New JKS + PEM Certificate
-      - name: Generate New JKS Keystore and PEM Certificate
-        run: |
-          keytool -genkeypair -v -keystore android/app/upload-keystore.jks -keyalg RSA -keysize 2048 -validity 10000 -alias upload -storepass tncounter123 -keypass tncounter123 -dname "CN=TN Counter, OU=Dev, O=TN, L=City, S=State, C=US"
-          keytool -exportcert -rfc -keystore android/app/upload-keystore.jks -alias upload -storepass tncounter123 -file upload_certificate.pem
-
       - name: Build Signed APK
         run: flutter build apk --release
 
@@ -52,11 +46,3 @@ jobs:
         with:
           name: app-release-aab
           path: build/app/outputs/bundle/release/app-release.aab
-
-      - name: Upload New JKS and PEM Certificate
-        uses: actions/upload-artifact@v4
-        with:
-          name: new-jks-and-pem
-          path: |
-            android/app/upload-keystore.jks
-            upload_certificate.pem

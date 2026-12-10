@@ -1,4 +1,4 @@
-name: Build Android APK and AAB
+name: Build Release APK and Signed AAB
 
 on:
   push:
@@ -29,24 +29,31 @@ jobs:
       - name: Install Dependencies
         run: flutter pub get
 
-      # 1. Build APK (For your phone)
-      - name: Build APK
+      # Create official Release Signing Key
+      - name: Generate Release Keystore
+        run: |
+          keytool -genkeypair -v -keystore android/app/upload-keystore.jks -keyalg RSA -keysize 2048 -validity 10000 -alias upload -storepass tncounter123 -keypass tncounter123 -dname "CN=TN Counter, OU=Dev, O=TN, L=City, S=State, C=US"
+
+      - name: Build Signed APK
         run: flutter build apk --release
 
-      # 2. Build AAB (For Google Play Store)
-      - name: Build AAB
+      - name: Build Signed AAB (For Play Store)
         run: flutter build appbundle --release
 
-      # 3. Upload APK
       - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
         with:
           name: app-release-apk
           path: build/app/outputs/flutter-apk/app-release.apk
 
-      # 4. Upload AAB
-      - name: Upload AAB Artifact
+      - name: Upload Signed AAB Artifact
         uses: actions/upload-artifact@v4
         with:
           name: app-release-aab
           path: build/app/outputs/bundle/release/app-release.aab
+
+      - name: Upload Keystore Backup (Save this safely)
+        uses: actions/upload-artifact@v4
+        with:
+          name: upload-keystore
+          path: android/app/upload-keystore.jks

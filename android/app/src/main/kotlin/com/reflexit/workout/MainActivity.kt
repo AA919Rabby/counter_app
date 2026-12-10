@@ -1,4 +1,4 @@
-package com.example.project_hub
+package com.reflexit.workout
 
 import io.flutter.embedding.android.FlutterActivity
 

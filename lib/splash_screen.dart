@@ -2,6 +2,7 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'counter_page.dart';
+import 'package:flutter_spinkit/flutter_spinkit.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
@@ -149,10 +150,11 @@ class _SplashScreenState extends State<SplashScreen>
                   const SizedBox(
                     width: 25,
                     height: 25,
-                    child: CircularProgressIndicator(
-                      strokeWidth: 2,
-                      color: Color(0xFF22D3EE),
-                    ),
+                    child: SpinKitRing(
+          color: Colors.blue,
+          size: 60.0,
+          lineWidth: 5.0,
+        ),
                   ),
                 ],
               ),

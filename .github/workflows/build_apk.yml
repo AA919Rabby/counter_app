@@ -1,4 +1,4 @@
-name: Build Android APK
+name: Build Android APK and AAB
 
 on:
   push:
@@ -29,11 +29,24 @@ jobs:
       - name: Install Dependencies
         run: flutter pub get
 
+      # 1. Build APK (For your phone)
       - name: Build APK
         run: flutter build apk --release
 
+      # 2. Build AAB (For Google Play Store)
+      - name: Build AAB
+        run: flutter build appbundle --release
+
+      # 3. Upload APK
       - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: app-release
+          name: app-release-apk
           path: build/app/outputs/flutter-apk/app-release.apk
+
+      # 4. Upload AAB
+      - name: Upload AAB Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: app-release-aab
+          path: build/app/outputs/bundle/release/app-release.aab

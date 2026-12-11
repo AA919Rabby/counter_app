@@ -5,7 +5,7 @@ plugins {
 }
 
 android {
-    namespace = "com.reflexit.workout"
+    namespace = "com.counterflt.dev"
     compileSdk = flutter.compileSdkVersion
     ndkVersion = flutter.ndkVersion
 
@@ -19,7 +19,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.reflexit.workout"
+        applicationId = "com.counterflt.dev"
         minSdk = 24
         targetSdk = flutter.targetSdkVersion
         versionCode = flutter.versionCode

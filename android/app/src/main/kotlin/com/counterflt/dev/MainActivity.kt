@@ -1,4 +1,4 @@
-package com.reflexit.workout
+package com.counterflt.dev
 
 import io.flutter.embedding.android.FlutterActivity
 
